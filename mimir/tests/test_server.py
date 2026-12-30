@@ -22,7 +22,7 @@ def test_health_no_auth(client: TestClient) -> None:
     assert r.status_code == 200
     body = r.json()
     assert body["status"] == "ok"
-    assert body["version"] == "0.1.0"
+    assert body["version"] == "0.1.1"
     # providers map present; values are bools (False when backends are down).
     assert "providers" in body
     assert set(body["providers"]) == {"lmstudio", "ollama"}
@@ -78,7 +78,7 @@ def test_chat_completions_happy_path(client: TestClient) -> None:
     assert body["model"] == "mimir-responder"
     assert len(body["choices"]) == 1
     assert body["choices"][0]["message"]["role"] == "assistant"
-    assert "Mimir v0.1.0" in body["choices"][0]["message"]["content"]
+    assert "Mimir v0.1.1" in body["choices"][0]["message"]["content"]
     assert "hello mimir" in body["choices"][0]["message"]["content"]
 
 
