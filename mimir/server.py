@@ -41,7 +41,7 @@ SYNTHETIC_MODEL = "mimir-responder"
 app = FastAPI(
     title="Mimir",
     description="OpenAI-compatible gateway bridging LLM clients to local models and sub-agents.",
-    version="0.1.0",
+    version="0.1.1",
     docs_url="/docs",
     redoc_url=None,
 )
@@ -75,7 +75,7 @@ async def health() -> dict:
     providers = {}
     for p in registry.providers:
         providers[p.name] = await p.healthy()
-    return {"status": "ok", "version": "0.1.0", "providers": providers}
+    return {"status": "ok", "version": "0.1.1", "providers": providers}
 
 
 @app.get("/v1/models", response_model=ModelList, tags=["openai"])
@@ -236,7 +236,7 @@ def _synthetic_response(
     if len(snippet) > 200:
         snippet = snippet[:200] + "…"
     reply = (
-        f"🪞 Mimir v0.1.0 (synthetic responder)\n"
+        f"🪞 Mimir v0.1.1 (synthetic responder)\n"
         f"user: {user}\n"
         f"echo: {snippet!r}\n"
         f"\n"
@@ -332,7 +332,7 @@ def main() -> None:
         format="%(asctime)s %(name)s %(levelname)s %(message)s",
     )
     logger.info(
-        "starting Mimir v0.1.0 on %s:%d (auth_required=%s)",
+        "starting Mimir v0.1.1 on %s:%d (auth_required=%s)",
         settings.host,
         settings.port,
         settings.auth_required,
