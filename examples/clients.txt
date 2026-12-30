@@ -1,0 +1,2 @@
+curl echo: 'Name a green herb.'
+OpenAI SDK echo: 'Name a green herb.'

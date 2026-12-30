@@ -1,0 +1,3 @@
+north up -> north/main 200 Mint
+north down -> south/spare 200 Mint
+north up -> north/main 200 Mint

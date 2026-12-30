@@ -1,0 +1,4 @@
+{
+  "model": "mimir-responder",
+  "messages": [{"role": "user", "content": "Name a green herb."}]
+}
